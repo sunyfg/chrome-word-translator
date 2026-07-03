@@ -1,5 +1,7 @@
 # Chrome Word Translator
 
+[中文文档](README.zh-CN.md)
+
 A Chrome extension that displays Chinese translation when you select English words on any webpage.
 
 ## Features
