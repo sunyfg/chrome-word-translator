@@ -27,9 +27,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 async function handleTranslateAndPhonetic(word) {
   const translation = await handleTranslate(word);
 
-  // 只有单个单词才查询音标
+  // 只有单个单词才查询音标和音频
   const isSingleWord = !/\s/.test(word);
-  const phonetic = isSingleWord ? await fetchPhonetic(word) : '';
+  const { phonetic, audio } = isSingleWord
+    ? await fetchPhonetic(word)
+    : { phonetic: '', audio: '' };
 
-  return { translation, phonetic };
+  return { translation, phonetic, audio };
 }

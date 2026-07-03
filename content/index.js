@@ -40,6 +40,7 @@ document.addEventListener('mouseup', async (event) => {
         event.pageY,
         selectedText,
         response.phonetic || '',
+        response.audio || '',
         response.translation,
       );
     } catch (error) {

@@ -28,12 +28,17 @@ function showLoadingPopup(x, y, word) {
   );
 }
 
-function showTranslatePopup(x, y, word, phonetic, translation) {
+function showTranslatePopup(x, y, word, phonetic, audio, translation) {
+  const speakerSvg = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>`;
+
   createOrUpdatePopup(
     x,
     y,
     `
-    <div class="translator-word">${escapeHtml(word)}</div>
+    <div class="translator-word-row">
+      <span class="translator-word">${escapeHtml(word)}</span>
+      ${audio ? `<button class="translator-audio-btn" data-audio="${escapeHtml(audio)}">${speakerSvg}</button>` : ''}
+    </div>
     ${phonetic ? `<div class="translator-phonetic">${escapeHtml(phonetic)}</div>` : ''}
     <div class="translator-result">${escapeHtml(translation)}</div>
   `,
@@ -56,6 +61,18 @@ function createOrUpdatePopup(x, y, innerHTML) {
     translatePopup = document.createElement('div');
     translatePopup.id = 'chrome-word-translator-popup';
     document.body.appendChild(translatePopup);
+
+    // 事件委托：点击发音按钮播放音频
+    translatePopup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.translator-audio-btn');
+
+      if (btn) {
+        const audioUrl = btn.dataset.audio;
+        if (audioUrl) {
+          new Audio(audioUrl).play().catch(() => {});
+        }
+      }
+    });
   }
 
   translatePopup.innerHTML = `

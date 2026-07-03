@@ -11,30 +11,39 @@ async function fetchPhonetic(word) {
   const response = await fetch(url);
 
   if (!response.ok) {
-    return '';
+    return { phonetic: '', audio: '' };
   }
 
   const data = await response.json();
 
   if (!Array.isArray(data) || !data.length) {
-    return '';
+    return { phonetic: '', audio: '' };
   }
 
   const entry = data[0];
 
-  // 优先取 phonetic 字段
-  if (entry.phonetic) {
-    return normalizePhonetic(entry.phonetic);
-  }
+  let phonetic = '';
 
-  // 其次从 phonetics 数组里找
-  if (Array.isArray(entry.phonetics)) {
+  if (entry.phonetic) {
+    phonetic = normalizePhonetic(entry.phonetic);
+  } else if (Array.isArray(entry.phonetics)) {
     const item = entry.phonetics.find((p) => p.text);
 
     if (item && item.text) {
-      return normalizePhonetic(item.text);
+      phonetic = normalizePhonetic(item.text);
     }
   }
 
-  return '';
+  // 获取音频地址（取第一个有 audio 的条目）
+  let audio = '';
+
+  if (Array.isArray(entry.phonetics)) {
+    const item = entry.phonetics.find((p) => p.audio);
+
+    if (item && item.audio) {
+      audio = item.audio;
+    }
+  }
+
+  return { phonetic, audio };
 }
