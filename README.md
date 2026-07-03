@@ -2,13 +2,46 @@
 
 [中文文档](README.zh-CN.md)
 
-A Chrome extension that displays Chinese translation when you select English words on any webpage.
+A Chrome extension that displays Chinese translation, phonetic transcription, and audio pronunciation when you select English words on any webpage.
 
 ## Features
 
-- Select English words or phrases on any webpage — translation popup appears instantly
-- Cached translations to avoid redundant API requests
-- Clean dark-themed popup, minimal visual distraction
+- **Translation** — select English words or phrases, translation popup appears instantly
+- **Phonetic** — IPA transcription shown for single words
+- **Audio** — speaker button to hear pronunciation (when available)
+- **Cache** — translated results are cached locally to avoid redundant API requests
+- **Smart filtering** — only translates text containing English letters (ignores pure numbers, non-English text)
+- **Lightweight** — dark-themed popup, minimal visual distraction
+
+## APIs
+
+| Service | Usage |
+|---|---|
+| [MyMemory](https://mymemory.translated.net/) | Translation (`en` → `zh-CN`) |
+| [FreeDictionary](https://dictionaryapi.dev/) | Phonetic transcription & audio URL |
+
+## Project Structure
+
+```
+├── manifest.json                    # Extension config
+├── background/
+│   ├── index.js                     # Service Worker — message router
+│   ├── translate.js                 # Translation logic with MyMemory API
+│   └── dictionary.js                # Phonetic & audio from FreeDictionary API
+├── content/
+│   └── index.js                     # Content script — text selection & event binding
+├── popup/
+│   └── translate/
+│       ├── index.js                 # Popup creation, display logic, audio playback
+│       └── index.css                # Popup styles (injected via web_accessible_resources)
+├── assets/
+│   └── icons/
+│       ├── logo.svg                 # Vector source
+│       ├── icon{16,32,48,128,256}.png
+├── scripts/
+│   └── generate-icons.js            # Icon generation script (sharp)
+└── package.json
+```
 
 ## Installation
 
@@ -17,34 +50,12 @@ A Chrome extension that displays Chinese translation when you select English wor
 3. Click **Load unpacked**
 4. Select the project root directory
 
-## API
-
-Powered by [MyMemory API](https://mymemory.translated.net/) (free, no API key required), translating from `en` to `zh-CN`.
-
-## Project Structure
-
-```
-├── manifest.json              # Extension config
-├── background/
-│   └── index.js               # Service Worker — proxy translation & cache
-├── content/
-│   └── index.js               # Content script — text selection & popup
-├── popup/                     # (reserved for future toolbar popup)
-├── assets/
-│   └── icons/
-│       ├── logo.svg           # Vector source
-│       ├── icon{16,32,48,128,256}.png
-├── scripts/
-│   └── generate-icons.js      # Icon generation script
-└── package.json
-```
-
 ## Development
 
 ```bash
 # Install dependencies (only needed for icon generation)
 npm install
 
-# Regenerate icons (after editing icons/logo.svg)
+# Regenerate icons (after editing assets/icons/logo.svg)
 npm run icons
 ```

@@ -1,12 +1,47 @@
 # 英文单词划词翻译
 
-Chrome 扩展 — 鼠标选中英文单词后，自动显示中文翻译。
+[English](README.md)
+
+Chrome 扩展 — 鼠标选中英文单词后，自动显示中文翻译、音标和发音。
 
 ## 功能
 
-- 选中网页中的英文单词或短语，立即弹出中文翻译
-- 已翻译的结果会缓存，避免重复请求
-- 简洁的深色浮动弹窗，不遮挡阅读
+- **划词翻译** — 选中网页中的英文单词或短语，立即弹出中文翻译
+- **音标显示** — 选中单个单词时显示 IPA 音标
+- **真人发音** — 有音频资源时显示发音按钮，点击即播
+- **本地缓存** — 已翻译的结果会缓存，避免重复请求
+- **智能过滤** — 纯数字、纯中文不翻译，只处理含英文字母的内容
+- **深色弹窗** — 简洁的深色浮动弹窗，不遮挡阅读
+
+## 接口
+
+| 服务 | 用途 |
+|---|---|
+| [MyMemory](https://mymemory.translated.net/) | 翻译（`en` → `zh-CN`） |
+| [FreeDictionary](https://dictionaryapi.dev/) | 音标 & 音频地址 |
+
+## 项目结构
+
+```
+├── manifest.json                    # 扩展配置
+├── background/
+│   ├── index.js                     # Service Worker — 消息路由
+│   ├── translate.js                 # 翻译逻辑（MyMemory API）
+│   └── dictionary.js                # 音标 & 音频（FreeDictionary API）
+├── content/
+│   └── index.js                     # 内容脚本 — 选中事件 & 业务入口
+├── popup/
+│   └── translate/
+│       ├── index.js                 # 弹窗创建、展示逻辑、音频播放
+│       └── index.css                # 弹窗样式（通过 web_accessible_resources 注入）
+├── assets/
+│   └── icons/
+│       ├── logo.svg                 # 矢量源文件
+│       ├── icon{16,32,48,128,256}.png
+├── scripts/
+│   └── generate-icons.js            # 图标生成脚本（sharp）
+└── package.json
+```
 
 ## 安装
 
@@ -15,34 +50,12 @@ Chrome 扩展 — 鼠标选中英文单词后，自动显示中文翻译。
 3. 点击「加载已解压的扩展程序」
 4. 选择本项目根目录
 
-## 翻译接口
-
-使用 [MyMemory API](https://mymemory.translated.net/)（免费，无需 API Key），语言方向：`en → zh-CN`。
-
-## 项目结构
-
-```
-├── manifest.json              # 扩展配置
-├── background/
-│   └── index.js               # Service Worker — 翻译请求中转 & 缓存
-├── content/
-│   └── index.js               # 内容脚本 — 监听划词 & 弹窗展示
-├── popup/                     # 预留 — 将来扩展弹出页
-├── assets/
-│   └── icons/
-│       ├── logo.svg           # 矢量源文件
-│       ├── icon{16,32,48,128,256}.png
-├── scripts/
-│   └── generate-icons.js      # 图标生成脚本
-└── package.json
-```
-
 ## 开发
 
 ```bash
 # 安装依赖（仅图标生成需要）
 npm install
 
-# 重新生成图标（修改 icons/logo.svg 后执行）
+# 重新生成图标（修改 assets/icons/logo.svg 后执行）
 npm run icons
 ```
