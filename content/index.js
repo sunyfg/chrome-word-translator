@@ -40,6 +40,7 @@ document.addEventListener('mouseup', async (event) => {
         event.pageX,
         event.pageY,
         selectedText,
+        response.phonetic || '',
         response.translation,
       );
     } catch (error) {
@@ -72,12 +73,13 @@ function showLoadingPopup(x, y, word) {
   );
 }
 
-function showTranslatePopup(x, y, word, translation) {
+function showTranslatePopup(x, y, word, phonetic, translation) {
   createOrUpdatePopup(
     x,
     y,
     `
     <div class="translator-word">${escapeHtml(word)}</div>
+    ${phonetic ? `<div class="translator-phonetic">${escapeHtml(phonetic)}</div>` : ''}
     <div class="translator-result">${escapeHtml(translation)}</div>
   `,
   );
@@ -142,6 +144,12 @@ function createOrUpdatePopup(x, y, innerHTML) {
       font-size: 16px;
       font-weight: 600;
       color: #ffffff;
+    }
+
+    #chrome-word-translator-popup .translator-phonetic {
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 4px;
     }
 
     #chrome-word-translator-popup .translator-error {

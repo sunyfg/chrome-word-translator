@@ -1,14 +1,16 @@
+importScripts('translate.js', 'dictionary.js');
+
 chrome.runtime.onInstalled.addListener(() => {
   console.log('英文单词划词翻译插件已安装');
 });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === 'TRANSLATE_WORD') {
-    handleTranslate(message.word)
-      .then((translation) => {
+    handleTranslateAndPhonetic(message.word)
+      .then((result) => {
         sendResponse({
           success: true,
-          translation,
+          ...result,
         });
       })
       .catch((error) => {
@@ -22,42 +24,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
-async function handleTranslate(word) {
-  const normalizedWord = word.toLowerCase();
+async function handleTranslateAndPhonetic(word) {
+  const translation = await handleTranslate(word);
 
-  const cached = await chrome.storage.local.get([normalizedWord]);
+  // 只有单个单词才查询音标
+  const isSingleWord = !/\s/.test(word);
+  const phonetic = isSingleWord ? await fetchPhonetic(word) : '';
 
-  if (cached[normalizedWord]) {
-    return cached[normalizedWord];
-  }
-
-  const translation = await translateWord(word);
-
-  await chrome.storage.local.set({
-    [normalizedWord]: translation,
-  });
-
-  return translation;
-}
-
-async function translateWord(word) {
-  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(
-    word,
-  )}&langpair=en|zh-CN`;
-
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error('翻译接口请求失败');
-  }
-
-  const data = await response.json();
-
-  const translatedText = data?.responseData?.translatedText;
-
-  if (!translatedText) {
-    throw new Error('未获取到翻译结果');
-  }
-
-  return translatedText;
+  return { translation, phonetic };
 }
