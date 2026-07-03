@@ -2,8 +2,8 @@ const sharp = require('sharp');
 const fs = require('fs');
 const path = require('path');
 
-const SVG_SOURCE = 'icons/logo.svg';
-const ICONS_DIR = 'icons';
+const SVG_SOURCE = 'assets/icons/logo.svg';
+const ICONS_DIR = 'assets/icons';
 const SIZES = [16, 32, 48, 128, 256];
 
 async function main() {

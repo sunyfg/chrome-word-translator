@@ -22,14 +22,18 @@ Chrome 扩展 — 鼠标选中英文单词后，自动显示中文翻译。
 ## 项目结构
 
 ```
-├── manifest.json         # 扩展配置
-├── background.js         # 后台 Service Worker — 翻译请求中转 & 缓存
-├── content.js            # 内容脚本 — 监听划词 & 弹窗展示
-├── icons/                # 扩展图标
-│   ├── logo.svg          # 矢量源文件
-│   ├── icon{16,32,48,128,256}.png
+├── manifest.json              # 扩展配置
+├── background/
+│   └── index.js               # Service Worker — 翻译请求中转 & 缓存
+├── content/
+│   └── index.js               # 内容脚本 — 监听划词 & 弹窗展示
+├── popup/                     # 预留 — 将来扩展弹出页
+├── assets/
+│   └── icons/
+│       ├── logo.svg           # 矢量源文件
+│       ├── icon{16,32,48,128,256}.png
 ├── scripts/
-│   └── generate-icons.js # 图标生成脚本
+│   └── generate-icons.js      # 图标生成脚本
 └── package.json
 ```
 

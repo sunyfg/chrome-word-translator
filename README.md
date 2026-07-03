@@ -22,14 +22,18 @@ Powered by [MyMemory API](https://mymemory.translated.net/) (free, no API key re
 ## Project Structure
 
 ```
-├── manifest.json         # Extension config
-├── background.js         # Service Worker — proxy translation requests & cache
-├── content.js            # Content script — listen to text selection & show popup
-├── icons/                # Extension icons
-│   ├── logo.svg          # Vector source
-│   ├── icon{16,32,48,128,256}.png
+├── manifest.json              # Extension config
+├── background/
+│   └── index.js               # Service Worker — proxy translation & cache
+├── content/
+│   └── index.js               # Content script — text selection & popup
+├── popup/                     # (reserved for future toolbar popup)
+├── assets/
+│   └── icons/
+│       ├── logo.svg           # Vector source
+│       ├── icon{16,32,48,128,256}.png
 ├── scripts/
-│   └── generate-icons.js # Icon generation script
+│   └── generate-icons.js      # Icon generation script
 └── package.json
 ```
 
