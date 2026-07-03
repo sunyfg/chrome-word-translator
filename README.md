@@ -28,6 +28,10 @@ A Chrome extension that displays Chinese translation, phonetic transcription, an
 │   ├── index.js                     # Service Worker — message router
 │   ├── translate.js                 # Translation logic with MyMemory API
 │   └── dictionary.js                # Phonetic & audio from FreeDictionary API
+├── popup/
+│   ├── index.html                   # Browser action popup — toggle & clear cache
+│   ├── index.js
+│   └── index.css
 ├── content/
 │   ├── index.js                     # Content script — text selection & event binding
 │   └── translate-popup/

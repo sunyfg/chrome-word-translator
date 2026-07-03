@@ -28,6 +28,10 @@ Chrome 扩展 — 鼠标选中英文单词后，自动显示中文翻译、音�
 │   ├── index.js                     # Service Worker — 消息路由
 │   ├── translate.js                 # 翻译逻辑（MyMemory API）
 │   └── dictionary.js                # 音标 & 音频（FreeDictionary API）
+├── popup/
+│   ├── index.html                   # 工具栏弹出页 — 开关 & 清缓存
+│   ├── index.js
+│   └── index.css
 ├── content/
 │   ├── index.js                     # 内容脚本 — 选中事件 & 业务入口
 │   └── translate-popup/

@@ -20,7 +20,8 @@
     "service_worker": "background/index.js"
   },
   "action": {
-    "default_title": "英文单词划词翻译"
+    "default_title": "英文单词划词翻译",
+    "default_popup": "popup/index.html"
   },
   "content_scripts": [
     {

@@ -9,6 +9,13 @@ document.addEventListener('mouseup', async (event) => {
       return;
     }
 
+    // 检查是否启用翻译
+    const { config } = await chrome.storage.local.get('config');
+
+    if (config?.enabled === false) {
+      return;
+    }
+
     // 只处理英文单词，避免整段文字过长
     if (!isEnglishWord(selectedText)) {
       return;
