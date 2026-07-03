@@ -29,6 +29,7 @@ document.addEventListener('mouseup', async (event) => {
         type: 'TRANSLATE_WORD',
         word: selectedText,
       });
+      console.log('🚀 ~ TRANSLATE_WORD response:', response);
 
       if (!response || !response.success) {
         showErrorPopup(event.pageX, event.pageY, selectedText, '翻译失败');
@@ -56,8 +57,8 @@ document.addEventListener('mousedown', (event) => {
 });
 
 function isEnglishWord(text) {
-  // return /^[A-Za-z]+$/.test(text);
-  return /^[A-Za-z\s-]+$/.test(text) && text.length <= 80;
+  // Allow English letters, digits, spaces, and common English punctuation
+  return /^[A-Za-z0-9'.,:;!?/@#&()\s-]+$/.test(text);
 }
 
 function showLoadingPopup(x, y, word) {
@@ -116,30 +117,58 @@ function createOrUpdatePopup(x, y, innerHTML) {
   }
 
   translatePopup.innerHTML = `
-    <style>
-      #chrome-word-translator-popup .translator-word {
-        font-size: 13px;
-        color: #bfbfbf;
-        margin-bottom: 4px;
-      }
+  <style>
+    #chrome-word-translator-popup .translator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
 
-      #chrome-word-translator-popup .translator-result {
-        font-size: 16px;
-        font-weight: 600;
-        color: #ffffff;
-      }
+    #chrome-word-translator-popup .translator-word {
+      font-size: 13px;
+      color: #bfbfbf;
+    }
 
-      #chrome-word-translator-popup .translator-error {
-        font-size: 14px;
-        color: #ff7875;
-      }
-    </style>
-    ${innerHTML}
-  `;
+    #chrome-word-translator-popup .translator-close {
+      cursor: pointer;
+      font-size: 14px;
+      color: #999;
+      user-select: none;
+    }
+
+    #chrome-word-translator-popup .translator-result {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    #chrome-word-translator-popup .translator-error {
+      font-size: 14px;
+      color: #ff7875;
+    }
+  </style>
+
+  <div class="translator-header">
+    <div class="translator-word">划词翻译</div>
+    <div class="translator-close" id="chrome-word-translator-close">×</div>
+  </div>
+
+  ${innerHTML}
+`;
 
   translatePopup.style.left = `${x + 10}px`;
   translatePopup.style.top = `${y + 10}px`;
   translatePopup.style.display = 'block';
+
+  const closeBtn = document.getElementById('chrome-word-translator-close');
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      hideTranslatePopup();
+    });
+  }
 }
 
 function hideTranslatePopup() {

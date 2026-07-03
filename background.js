@@ -4,7 +4,7 @@ chrome.runtime.onInstalled.addListener(() => {
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === 'TRANSLATE_WORD') {
-    translateWord(message.word)
+    handleTranslate(message.word)
       .then((translation) => {
         sendResponse({
           success: true,
@@ -12,18 +12,33 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         });
       })
       .catch((error) => {
-        console.error('翻译失败：', error);
-
         sendResponse({
           success: false,
           error: error.message,
         });
       });
 
-    // 关键：异步 sendResponse 必须 return true
     return true;
   }
 });
+
+async function handleTranslate(word) {
+  const normalizedWord = word.toLowerCase();
+
+  const cached = await chrome.storage.local.get([normalizedWord]);
+
+  if (cached[normalizedWord]) {
+    return cached[normalizedWord];
+  }
+
+  const translation = await translateWord(word);
+
+  await chrome.storage.local.set({
+    [normalizedWord]: translation,
+  });
+
+  return translation;
+}
 
 async function translateWord(word) {
   const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(
