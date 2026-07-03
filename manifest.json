@@ -19,6 +19,9 @@
   "background": {
     "service_worker": "background/index.js"
   },
+  "action": {
+    "default_title": "英文单词划词翻译"
+  },
   "content_scripts": [
     {
       "matches": [
@@ -31,11 +34,14 @@
       "run_at": "document_idle"
     }
   ],
-
   "web_accessible_resources": [
     {
-      "resources": ["popup/translate/index.css"],
-      "matches": ["<all_urls>"]
+      "resources": [
+        "popup/translate/index.css"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
     }
   ]
 }

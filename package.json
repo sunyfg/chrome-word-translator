@@ -4,6 +4,7 @@
   "private": true,
   "description": "鼠标选中英文单词后，自动显示中文翻译 - Chrome Extension",
   "scripts": {
+    "zip": "zip -r chrome-word-translator.zip manifest.json background content popup assets",
     "icons": "node scripts/generate-icons.js"
   },
   "devDependencies": {
