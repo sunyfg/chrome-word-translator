@@ -2,7 +2,7 @@
 (function injectStyles() {
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = chrome.runtime.getURL('popup/translate/index.css');
+  link.href = chrome.runtime.getURL('content/translate-popup/index.css');
   document.head.appendChild(link);
 })();
 
