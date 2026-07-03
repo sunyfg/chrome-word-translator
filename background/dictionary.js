@@ -1,3 +1,8 @@
+function normalizePhonetic(text) {
+  // 将 IPA 中的 turned r (ɹ) 替换为常规 r
+  return text.replace(/ɹ/g, 'r');
+}
+
 async function fetchPhonetic(word) {
   const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(
     word,
@@ -19,7 +24,7 @@ async function fetchPhonetic(word) {
 
   // 优先取 phonetic 字段
   if (entry.phonetic) {
-    return entry.phonetic;
+    return normalizePhonetic(entry.phonetic);
   }
 
   // 其次从 phonetics 数组里找
@@ -27,7 +32,7 @@ async function fetchPhonetic(word) {
     const item = entry.phonetics.find((p) => p.text);
 
     if (item && item.text) {
-      return item.text;
+      return normalizePhonetic(item.text);
     }
   }
 

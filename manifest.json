@@ -25,9 +25,17 @@
         "<all_urls>"
       ],
       "js": [
+        "popup/translate/index.js",
         "content/index.js"
       ],
       "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["popup/translate/index.css"],
+      "matches": ["<all_urls>"]
     }
   ]
 }
