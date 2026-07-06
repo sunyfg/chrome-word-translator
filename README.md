@@ -13,6 +13,12 @@ A Chrome extension that displays Chinese translation, phonetic transcription, an
 - **Smart filtering** — only translates text containing English letters (ignores pure numbers, non-English text)
 - **Lightweight** — dark-themed popup, minimal visual distraction
 
+## Screenshots
+
+| Word Selection | Translation Popup | Audio & Phonetic |
+|---|---|---|
+| ![Select an English word](screenshots/1.png) | ![Translation result displayed](screenshots/2.png) | ![Audio pronunciation & IPA](screenshots/3.png) |
+
 ## APIs
 
 | Service | Usage |
